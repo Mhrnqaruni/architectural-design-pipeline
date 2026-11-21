@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Three-Storey House - 3D, Model 1 and Model 2</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink: #1f2328; --muted: #5d6670; --line: #d6dadf; --accent: #2f6f5e; --accent-ink: #ffffff;
+    --bar: 64px; --safe: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #eef1f4; color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  .fa { display: block; direction: rtl; font-family: Tahoma, "Segoe UI", sans-serif; }
+  #top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: calc(var(--bar) + var(--safe));
+    padding: var(--safe) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+    background: #ffffff; border-bottom: 1px solid var(--line); box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+  #brand { line-height: 1.2; min-width: 0; }
+  #brand b { display: block; font-size: 15px; white-space: nowrap; }
+  #brand .fa { font-size: 13px; color: var(--muted); text-align: left; }
+  #switch { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #eef1f4;
+    border: 1px solid var(--line); }
+  #switch button { font: inherit; font-size: 14px; font-weight: 600; line-height: 1.15; min-height: 46px;
+    min-width: 132px; padding: 5px 14px; border: 0; border-radius: 9px; cursor: pointer;
+    background: transparent; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  #switch button small { font-weight: 400; color: var(--muted); }
+  #switch button .fa { font-size: 12px; font-weight: 400; margin-top: 1px; }
+  #switch button.on { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
+  #switch button.on small { color: rgba(255,255,255,0.85); }
+  #pdf { justify-self: end; display: inline-flex; align-items: center; gap: 8px; min-height: 46px;
+    padding: 5px 14px 5px 11px; border-radius: 10px; border: 1px solid var(--accent); color: var(--accent);
+    background: #ffffff; text-decoration: none; line-height: 1.15; -webkit-tap-highlight-color: transparent; }
+  #pdf:hover { background: #f1f7f5; }
+  #pdf svg { width: 20px; height: 20px; flex: none; }
+  #pdf .t { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  #pdf .s { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  #pdf .fa { font-size: 11.5px; }
+  #pdf .fas { display: none; font-size: 11px; direction: rtl; font-family: Tahoma, sans-serif; }
+  .frame { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--bar) + var(--safe)); width: 100%;
+    height: calc(100% - var(--bar) - var(--safe)); border: 0; background: #f2f2f0; visibility: hidden; }
+  .frame.on { visibility: visible; }
+  #loading { position: fixed; left: 50%; top: 55%; transform: translate(-50%, -50%); z-index: 5;
+    padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,0.95); border: 1px solid var(--line);
+    font-size: 14px; text-align: center; display: none; }
+  #loading.on { display: block; }
+  @media (max-width: 760px) {
+    #top { grid-template-columns: 1fr auto; }
+    #brand { display: none; }
+    #switch { justify-self: start; }
+    #switch button { min-width: 0; padding: 5px 12px; font-size: 13.5px; }
+  }
+  @media (max-width: 430px) {
+    :root { --bar: 60px; }
+    #top { gap: 6px; padding-left: max(8px, env(safe-area-inset-left, 0px));
+      padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+    #switch { gap: 2px; padding: 3px; }
+    #switch button { padding: 4px 9px; font-size: 13px; min-height: 44px; }
+    #switch button .fa { font-size: 11px; }
+    #pdf { padding: 4px 10px; gap: 5px; min-height: 44px; }
+    #pdf .s, #pdf .long, #pdf .fa { display: none; }
+    #pdf .fas { display: block; }
+  }
+  @media (max-width: 360px) {
+    #switch button { padding: 4px 7px; font-size: 12.5px; }
+    #switch button small { display: none; }
+    #pdf { padding: 4px 8px; }
+  }
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="brand"><b>Three-Storey House</b><span class="fa" lang="fa">خانه سه‌طبقه</span></div>
+  <nav id="switch" role="tablist" aria-label="Choose the model"><button role="tab" data-key="model1" aria-controls="frame-model1">Model 1 <small>v7</small><span class="fa" lang="fa">مدل ۱، ویرایش ۷</span></button><button role="tab" data-key="model2" aria-controls="frame-model2">Model 2 <small>v5</small><span class="fa" lang="fa">مدل ۲، ویرایش ۵</span></button></nav>
+  <a id="pdf" href="#" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    <span><span class="t"><span class="long">Download </span>PDF</span><span class="s" id="pdfsize"></span>
+      <span class="fa" lang="fa">دانلود نقشه‌ها</span><span class="fas" lang="fa">دانلود</span></span>
+  </a>
+</header>
+<iframe class="frame" id="frame-model1" title="3D model: Model 1, version 7" allow="fullscreen"></iframe>
+<iframe class="frame" id="frame-model2" title="3D model: Model 2, version 5" allow="fullscreen"></iframe>
+<div id="loading" role="status">Loading the 3D model…<span class="fa" lang="fa">در حال بارگذاری مدل سه‌بعدی…</span></div>
+<script>
+  var MODELS = {"model1": {"src": "model-1.html", "pdf": "model-1-drawings.pdf", "size": "2.5 MB", "name": "Model 1"}, "model2": {"src": "model-2.html", "pdf": "model-2-drawings.pdf", "size": "2.6 MB", "name": "Model 2"}};
+  var loading = document.getElementById("loading"), pdf = document.getElementById("pdf");
+  function show(key) {
+    var m = MODELS[key], frame = document.getElementById("frame-" + key);
+    if (!frame.getAttribute("src")) {
+      loading.classList.add("on");
+      frame.addEventListener("load", function () { loading.classList.remove("on"); }, { once: true });
+      frame.setAttribute("src", m.src);
+    } else {
+      loading.classList.remove("on");
+    }
+    document.querySelectorAll(".frame").forEach(function (f) { f.classList.toggle("on", f === frame); });
+    document.querySelectorAll("#switch button").forEach(function (b) {
+      var on = b.dataset.key === key;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    pdf.href = m.pdf;
+    pdf.setAttribute("download", m.pdf);
+    pdf.title = "Download the " + m.name + " drawing set (PDF, " + m.size + ")";
+    pdf.setAttribute("aria-label", pdf.title);
+    document.getElementById("pdfsize").textContent = m.name + " drawings, " + m.size;
+    if (history.replaceState) history.replaceState(null, "", "#" + key);
+  }
+  document.getElementById("switch").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (b) show(b.dataset.key);
+  });
+  document.getElementById("switch").addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var bs = Array.prototype.slice.call(document.querySelectorAll("#switch button"));
+    var i = bs.indexOf(document.activeElement), n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length];
+    n.focus(); show(n.dataset.key); e.preventDefault();
+  });
+  show(location.hash === "#model2" ? "model2" : "model1");
+</script>
+</body>
+</html>
